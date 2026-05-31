@@ -1,0 +1,34 @@
+[project]
+name = "chroma-rag-mcp"
+version = "0.1.0"
+description = "Local ChromaDB-backed RAG MCP server and CLI"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "chromadb>=0.5.0",
+  "docling>=2.0.0",
+  "fastmcp>=2.0.0",
+  "pydantic>=2.0.0",
+  "python-dotenv>=1.0.0",
+  "rich>=13.0.0",
+  "sentence-transformers>=3.0.0",
+  "tqdm>=4.66.0",
+  "typer>=0.12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+chroma-rag-mcp = "chroma_rag_mcp.server:main"
+chroma-rag = "chroma_rag_mcp.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
