@@ -2,20 +2,24 @@ from __future__ import annotations
 
 
 CHUNKS_SUFFIX = "__chunks"
+CHUNKS_WITH_METADATA_SUFFIX = "__chunks_with_metadata"
 GROUP_SUMMARIES_SUFFIX = "__group_summaries"
 DOCUMENT_SUMMARIES_SUFFIX = "__document_summaries"
-METADATA_SUFFIX = "__metadata"
 
 COLLECTION_SUFFIXES = (
+    CHUNKS_WITH_METADATA_SUFFIX,
     CHUNKS_SUFFIX,
     GROUP_SUMMARIES_SUFFIX,
     DOCUMENT_SUMMARIES_SUFFIX,
-    METADATA_SUFFIX,
 )
 
 
 def chunks_collection(collection_name: str) -> str:
     return f"{collection_name}{CHUNKS_SUFFIX}"
+
+
+def chunks_with_metadata_collection(collection_name: str) -> str:
+    return f"{collection_name}{CHUNKS_WITH_METADATA_SUFFIX}"
 
 
 def group_summaries_collection(collection_name: str) -> str:
@@ -26,16 +30,12 @@ def document_summaries_collection(collection_name: str) -> str:
     return f"{collection_name}{DOCUMENT_SUMMARIES_SUFFIX}"
 
 
-def metadata_collection(collection_name: str) -> str:
-    return f"{collection_name}{METADATA_SUFFIX}"
-
-
 def physical_collections(collection_name: str) -> list[str]:
     return [
         chunks_collection(collection_name),
+        chunks_with_metadata_collection(collection_name),
         group_summaries_collection(collection_name),
         document_summaries_collection(collection_name),
-        metadata_collection(collection_name),
     ]
 
 

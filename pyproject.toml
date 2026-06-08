@@ -8,12 +8,13 @@ dependencies = [
   "chromadb>=0.5.0",
   "docling>=2.0.0",
   "fastmcp>=2.0.0",
+  "InquirerPy>=0.3.4",
+  "openai>=1.0.0",
   "pydantic>=2.0.0",
   "python-dotenv>=1.0.0",
   "rich>=13.0.0",
   "sentence-transformers>=3.0.0",
   "tqdm>=4.66.0",
-  "typer>=0.12.0",
 ]
 
 [project.optional-dependencies]
@@ -23,7 +24,7 @@ dev = [
 
 [project.scripts]
 chroma-rag-mcp = "chroma_rag_mcp.server:main"
-chroma-rag = "chroma_rag_mcp.cli:app"
+chroma-rag = "chroma_rag_mcp.cli:main"
 
 [build-system]
 requires = ["hatchling"]

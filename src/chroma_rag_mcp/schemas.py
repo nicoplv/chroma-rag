@@ -1,8 +1,18 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
+
+SearchTarget = Literal[
+    "chunks",
+    "chunks_with_metadata",
+    "group_summaries",
+    "document_summaries",
+]
+QueryMode = Literal["auto", "fast", "deep", "summary_first"]
+AnswerMode = Literal["concise", "detailed", "bullet"]
+Confidence = Literal["high", "medium", "low", "insufficient_context"]
 
 
 class IngestResult(BaseModel):
@@ -38,6 +48,42 @@ class QueryResult(BaseModel):
     collection_name: str
     query: str
     matches: list[QueryMatch]
+
+
+class SearchResult(BaseModel):
+    collection_name: str
+    query: str
+    search_target: SearchTarget = "chunks_with_metadata"
+    results: list[QueryMatch]
+
+
+class SourceRecord(BaseModel):
+    chunk_id: str
+    document_id: str = ""
+    title: str = ""
+    group_path: str = ""
+    source_path: str = ""
+    text_preview: str = ""
+
+
+class SearchTrace(BaseModel):
+    query: str
+    target: SearchTarget
+    result_count: int
+    reason: str = ""
+
+
+class SmartQueryResult(BaseModel):
+    answer: str
+    sources: list[SourceRecord] = Field(default_factory=list)
+    searches: list[SearchTrace] = Field(default_factory=list)
+    confidence: Confidence
+
+
+class SmartQueryError(BaseModel):
+    error: str
+    fallback: str
+    message: str
 
 
 class ListCollectionsResult(BaseModel):

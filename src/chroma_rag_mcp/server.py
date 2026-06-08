@@ -87,14 +87,56 @@ def ingest_jsonl(
 
 
 @mcp.tool
+def search_collection(
+    collection_name: str,
+    query: str,
+    n_results: int | None = None,
+    where: dict[str, Any] | None = None,
+    search_target: str = "chunks_with_metadata",
+) -> dict[str, Any]:
+    """Search a logical collection using semantic similarity. Returns raw records only."""
+    return service.search_collection(
+        collection_name,
+        query,
+        n_results,
+        where,
+        search_target,  # type: ignore[arg-type]
+    ).model_dump()
+
+
+@mcp.tool
 def query_collection(
     collection_name: str,
     query: str,
     n_results: int | None = None,
     where: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Search a collection using semantic similarity."""
+    """Deprecated alias for search_collection."""
     return service.query_collection(collection_name, query, n_results, where).model_dump()
+
+
+@mcp.tool
+def ask_collection(
+    collection_name: str,
+    question: str,
+    where: dict[str, Any] | None = None,
+    max_searches: int = 3,
+    n_results_per_search: int = 5,
+    answer_mode: str = "detailed",
+    include_sources: bool = True,
+    query_mode: str = "auto",
+) -> dict[str, Any]:
+    """Ask a natural-language question over a collection and return a grounded answer."""
+    return service.ask_collection(
+        collection_name,
+        question,
+        where,
+        max_searches,
+        n_results_per_search,
+        answer_mode,  # type: ignore[arg-type]
+        include_sources,
+        query_mode,  # type: ignore[arg-type]
+    ).model_dump()
 
 
 @mcp.tool
